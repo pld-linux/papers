@@ -10,17 +10,17 @@
 Summary:	Document viewer for multiple document formats
 Summary(pl.UTF-8):	Przeglądarka dokumentów w wielu formatach
 Name:		papers
-Version:	50.3
+Version:	51.1
 Release:	1
 License:	GPL v2+
 Group:		X11/Applications/Graphics
-Source0:	https://download.gnome.org/sources/papers/50/%{name}-%{version}.tar.xz
-# Source0-md5:	4ec18486fec7c1713346844c46940a18
+Source0:	https://download.gnome.org/sources/papers/51/%{name}-%{version}.tar.xz
+# Source0-md5:	10c8a254f69d9e50006ab190b934c4c3
 # cd papers-%{version}
 # cargo vendor-filterer --platform='*-unknown-linux-*' --tier=2 --features with-keyring
 # tar cJf ../../packages/papers/papers-vendor-%{version}.tar.xz vendor Cargo.lock
 Source1:	%{name}-vendor-%{crates_version}.tar.xz
-# Source1-md5:	b8bcb918ba880815f6c52ac6ed9d6876
+# Source1-md5:	5ea660e6da845864b4a156ffa1704198
 Patch0:		%{name}-x32.patch
 URL:		https://gitlab.gnome.org/GNOME/papers
 # appstreamcli
@@ -58,10 +58,10 @@ BuildRequires:	zlib-devel
 Requires(post,postun):	desktop-file-utils
 Requires(post,postun):	glib2 >= 1:2.75.0
 Requires(post,postun):	gtk-update-icon-cache
-Requires:	cairo >= 1.14.0
+Requires:	cairo%{?_isa} >= 1.14.0
 Requires:	hicolor-icon-theme
-Requires:	libarchive >= 3.6.0
-Requires:	pango >= 1:1.54.0
+Requires:	libarchive%{?_isa} >= 3.6.0
+Requires:	pango%{?_isa} >= 1:1.54.0
 Obsoletes:	papers-backend-ps < 48
 Obsoletes:	papers-backend-xps < 48
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
@@ -83,10 +83,10 @@ postscript i wielu innych.
 Summary:	Papers shared libraries
 Summary(pl.UTF-8):	Biblioteki współdzielone Papers
 Group:		X11/Libraries
-Requires:	gdk-pixbuf2 >= 2.40.0
-Requires:	glib2 >= 1:2.75.0
-Requires:	gtk4 >= 4.17.1
-Requires:	libadwaita >= 1.8
+Requires:	gdk-pixbuf2%{?_isa} >= 2.40.0
+Requires:	glib2%{?_isa} >= 1:2.75.0
+Requires:	gtk4%{?_isa} >= 4.17.1
+Requires:	libadwaita%{?_isa} >= 1.8
 
 %description libs
 Papers shared libraries.
@@ -98,10 +98,10 @@ Biblioteki współdzielone Papers.
 Summary:	Header files for Papers
 Summary(pl.UTF-8):	Pliki nagłówkowe Papers
 Group:		X11/Development/Libraries
-Requires:	%{name}-libs = %{version}-%{release}
-Requires:	glib2-devel >= 1:2.75.0
-Requires:	gtk4-devel >= 4.17.1
-Requires:	libadwaita-devel >= 1.8
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
+Requires:	glib2-devel%{?_isa} >= 1:2.75.0
+Requires:	gtk4-devel%{?_isa} >= 4.17.1
+Requires:	libadwaita-devel%{?_isa} >= 1.8
 
 %description devel
 Header files for Papers.
@@ -125,8 +125,8 @@ Dokumentacja API aplikacji Evince.
 Summary:	View DjVu documents with Papers
 Summary(pl.UTF-8):	Przeglądanie dokumentów DjVu przy użyciu Papers
 Group:		X11/Applications
-Requires:	%{name} = %{version}-%{release}
-Requires:	djvulibre >= 3.5.22
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	djvulibre%{?_isa} >= 3.5.22
 
 %description backend-djvu
 View DjVu documents with Papers.
@@ -138,10 +138,10 @@ Przeglądanie dokumentów DjVu przy użyciu Papers.
 Summary:	View PDF documents with Papers
 Summary(pl.UTF-8):	Przeglądanie dokumentów PDF przy użyciu Papers
 Group:		X11/Applications
-Requires:	%{name} = %{version}-%{release}
-Requires:	cairo >= 1.14.0
-Requires:	libxml2 >= 1:2.6.31
-Requires:	poppler-glib >= 25.07.0
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	cairo%{?_isa} >= 1.14.0
+Requires:	libxml2%{?_isa} >= 1:2.6.31
+Requires:	poppler-glib%{?_isa} >= 25.07.0
 
 %description backend-pdf
 View PDF documents with Papers.
@@ -153,9 +153,8 @@ Przeglądanie dokumentów PDF przy użyciu Papers.
 Summary:	Papers extension for Nautilus
 Summary(pl.UTF-8):	Rozszerzenie Papers dla Nautilusa
 Group:		X11/Applications
-Requires:	%{name} = %{version}-%{release}
-Requires:	nautilus >= 43
-Obsoletes:	nautilus-extension-papers < 43
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	nautilus%{?_isa} >= 43
 
 %description -n nautilus-extension-papers
 This extension shows Papers document properties in Nautilus.
